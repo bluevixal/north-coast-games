@@ -1,0 +1,1295 @@
+/* =================================
+   NORTH COAST GAMES
+   EXPERIMENTAL BLUE
+================================= */
+
+:root {
+    --blue: #254BFF;
+    --black: #111111;
+    --white: #F5F5F2;
+    --gray: #D9D9D5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--white);
+    color: var(--black);
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* HEADER */
+
+.site-header {
+    width: 100%;
+    min-height: 85px;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--black);
+    color: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.brand {
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.brand span,
+.footer-brand span {
+    color: var(--blue);
+    font-size: 12px;
+    vertical-align: top;
+}
+
+.site-header nav {
+    display: flex;
+    gap: 35px;
+}
+
+.site-header nav a,
+.header-link {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.site-header nav a:hover,
+.header-link:hover {
+    color: #7890FF;
+}
+
+.header-link {
+    border: 1px solid var(--white);
+    padding: 13px 18px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 720px;
+    background: var(--blue);
+    color: var(--white);
+    padding: 100px 8% 70px;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 35px;
+    overflow: hidden;
+}
+
+.hero-copy {
+    position: relative;
+    z-index: 2;
+}
+
+.eyebrow {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 35px;
+}
+
+.hero h1 {
+    font-size: clamp(65px, 8vw, 125px);
+    line-height: 0.82;
+    font-weight: 1000;
+    letter-spacing: -8px;
+    text-transform: uppercase;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--black);
+    margin: 12px 0;
+    -webkit-text-stroke: 1px var(--black);
+}
+
+.hero-description {
+    max-width: 390px;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-top: 40px;
+}
+
+.hero-button {
+    display: inline-block;
+    background: var(--black);
+    color: var(--white);
+    padding: 19px 25px;
+    margin-top: 32px;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.hero-button:hover {
+    background: var(--white);
+    color: var(--black);
+    transform: translateY(-5px);
+}
+
+/* HERO ART */
+
+.hero-art {
+    height: 510px;
+    position: relative;
+    background: var(--blue);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.4);
+}
+
+.hero-art::before {
+    content: "✳";
+    position: absolute;
+    top: -65px;
+    right: -25px;
+    color: var(--black);
+    font-size: 230px;
+    z-index: 3;
+pointer-events: none;
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.hero-art:hover::before {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.hero-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    position: relative;
+    z-index: 2;
+    transition: 0.5s;
+}
+
+.hero-art:hover img {
+    transform: scale(1.06) rotate(-2deg);
+}
+
+.art-label {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    z-index: 3;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    background: var(--white);
+    color: var(--black);
+    padding: 10px 14px;
+}
+
+.hero-bottom {
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    bottom: 22px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* GAMES */
+
+.games {
+    padding: 120px 8%;
+    background: var(--white);
+}
+
+.section-topline {
+    display: flex;
+    justify-content: space-between;
+    border-top: 2px solid var(--black);
+    padding-top: 17px;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.games > h2 {
+    font-size: clamp(48px, 8vw, 105px);
+    line-height: 0.95;
+    letter-spacing: -6px;
+    font-weight: 1000;
+    margin: 55px 0 75px;
+}
+
+.games > h2 span {
+    color: var(--blue);
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+}
+
+.game-card {
+    min-width: 0;
+    background: var(--white);
+    border: 1px solid var(--black);
+    transition: 0.3s;
+}
+
+.game-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 10px 10px 0 var(--blue);
+}
+
+.card-art {
+    height: 330px;
+    background: var(--blue);
+    position: relative;
+    overflow: hidden;
+}
+
+.card-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.game-card:hover .card-art img {
+    transform: scale(1.05);
+}
+
+.card-number {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: var(--black);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 900;
+    padding: 10px 14px;
+}
+
+.card-info {
+    padding: 30px;
+}
+
+.game-category {
+    color: var(--blue);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.card-info h3 {
+    font-size: clamp(25px, 3vw, 38px);
+    font-weight: 1000;
+    letter-spacing: -1px;
+    line-height: 1;
+    margin: 18px 0;
+}
+
+.card-info > p:not(.game-category) {
+    color: #555555;
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 400px;
+}
+
+.card-info a {
+    display: inline-block;
+    margin-top: 28px;
+    background: var(--blue);
+    color: var(--white);
+    padding: 16px 21px;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.card-info a:hover {
+    background: var(--black);
+}
+
+/* ABOUT */
+
+.about {
+    background: var(--black);
+    color: var(--white);
+    padding: 130px 8%;
+    position: relative;
+    overflow: hidden;
+}
+
+.about::after {
+    content: "NC";
+    position: absolute;
+    right: -20px;
+    bottom: -110px;
+    font-size: 350px;
+    line-height: 1;
+    font-weight: 1000;
+    color: rgba(37,75,255,0.18);
+    pointer-events: none;
+}
+
+.about h2 {
+    position: relative;
+    z-index: 1;
+    font-size: clamp(65px, 11vw, 150px);
+    letter-spacing: -8px;
+    line-height: 0.85;
+    font-weight: 1000;
+}
+
+.about h2 span {
+    color: var(--blue);
+}
+
+.about > p:last-child {
+    position: relative;
+    z-index: 1;
+    max-width: 500px;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #CCCCCC;
+    margin-top: 45px;
+}
+
+/* FOOTER */
+
+.site-footer {
+    background: var(--blue);
+    color: var(--white);
+    padding: 65px 8% 30px;
+}
+
+.footer-brand {
+    font-size: clamp(30px, 5vw, 60px);
+    font-weight: 1000;
+    letter-spacing: -3px;
+}
+
+.site-footer p {
+    margin-top: 15px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.site-footer > span {
+    display: block;
+    border-top: 1px solid rgba(255,255,255,0.4);
+    margin-top: 55px;
+    padding-top: 20px;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .site-header {
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 20px 5%;
+    }
+
+    .site-header nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 22px;
+    }
+
+    .header-link {
+        padding: 10px 12px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 75px 7% 75px;
+        gap: 45px;
+    }
+
+    .hero h1 {
+        font-size: clamp(58px, 13vw, 90px);
+        letter-spacing: -4px;
+    }
+
+    .hero-art {
+        height: 380px;
+    }
+
+    .hero-bottom {
+        left: 7%;
+        right: 7%;
+        font-size: 7px;
+    }
+
+    .games {
+        padding: 80px 7%;
+    }
+
+    .games > h2 {
+        letter-spacing: -3px;
+        margin: 40px 0;
+    }
+
+    .games-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card-art {
+        height: 280px;
+    }
+
+    .card-info {
+        padding: 24px;
+    }
+
+    .about {
+        padding: 90px 7%;
+    }
+
+    .about h2 {
+        letter-spacing: -4px;
+    }
+
+    .about::after {
+        font-size: 180px;
+    }
+}
+
+@media (max-width: 420px) {
+    .brand {
+        font-size: 17px;
+    }
+
+    .site-header nav {
+        gap: 14px;
+    }
+
+    .site-header nav a {
+        font-size: 9px;
+    }
+
+    .hero-art {
+        height: 300px;
+    }
+
+    .card-art {
+        height: 230px;
+    }
+}/* MARQUEE */
+
+.marquee {
+    width: 100%;
+    overflow: hidden;
+    background: var(--black);
+    color: var(--white);
+    border-top: 2px solid var(--blue);
+    border-bottom: 2px solid var(--blue);
+    padding: 22px 0;
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll 22s linear infinite;
+}
+
+.marquee-track span {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding-right: 50px;
+    font-size: clamp(22px, 3vw, 38px);
+    font-weight: 1000;
+    letter-spacing: 2px;
+}
+
+.marquee:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}/* GAME CARD NUMBER EFFECT */
+
+.card-number {
+    transition: 0.3s ease;
+}
+
+.game-card:hover .card-number {
+    background: var(--blue);
+    transform: rotate(-8deg) scale(1.15);
+}/* HERO ENTRANCE ANIMATION */
+
+.hero-copy {
+    animation: slide-in-left 0.9s ease both;
+}
+
+.hero-art {
+    animation: slide-in-right 1.1s ease both;
+}
+
+@keyframes slide-in-left {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slide-in-right {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}/* GAME CARDS ENTRANCE */
+
+.game-card {
+    animation: card-reveal 0.8s ease both;
+}
+
+.game-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+@keyframes card-reveal {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}/* ABOUT SECTION DETAILS */
+
+.about .eyebrow {
+    color: var(--blue);
+    font-size: 13px;
+    letter-spacing: 4px;
+}
+
+.about h2 {
+    position: relative;
+    z-index: 2;
+}
+
+.about h2 span {
+    display: inline-block;
+    text-shadow: 5px 5px 0 rgba(37, 75, 255, 0.25);
+}
+
+.about > p:last-child {
+    border-left: 4px solid var(--blue);
+    padding-left: 25px;
+    margin-left: 5px;
+}/* FOOTER LINKS */
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.footer-links a {
+    display: inline-block;
+    border: 1px solid var(--white);
+    padding: 15px 20px;
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    transition: 0.3s ease;
+}
+
+.footer-links a:hover {
+    background: var(--black);
+    border-color: var(--black);
+    transform: translateY(-5px);
+}/* SCROLL REVEAL */
+
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(45px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.scroll-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+    .scroll-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}/* FLOATING PARTICLES */
+
+.hero-particles {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.hero-copy,
+.hero-art,
+.hero-bottom {
+    position: relative;
+    z-index: 2;
+}
+
+.particle {
+    position: absolute;
+    display: block;
+    animation: particle-float 7s ease-in-out infinite;
+}
+
+.particle.star {
+    color: var(--white);
+    font-size: 30px;
+}
+
+.particle.cross {
+    color: var(--black);
+    font-size: 35px;
+    font-weight: bold;
+}
+
+.particle.dot {
+    color: var(--white);
+    font-size: 40px;
+}
+
+/* PARTICLE POSITIONS */
+
+.particle:nth-child(1) {
+    top: 15%;
+    left: 48%;
+    animation-delay: 0s;
+}
+
+.particle:nth-child(2) {
+    top: 35%;
+    left: 8%;
+    animation-delay: 1s;
+}
+
+.particle:nth-child(3) {
+    top: 75%;
+    left: 44%;
+    animation-delay: 2s;
+}
+
+.particle:nth-child(4) {
+    top: 22%;
+    left: 88%;
+    animation-delay: 0.5s;
+}
+
+.particle:nth-child(5) {
+    top: 78%;
+    left: 75%;
+    animation-delay: 1.5s;
+}
+
+.particle:nth-child(6) {
+    top: 65%;
+    left: 12%;
+    animation-delay: 2.5s;
+}
+
+.particle:nth-child(7) {
+    top: 12%;
+    left: 65%;
+    animation-delay: 3s;
+}
+
+.particle:nth-child(8) {
+    top: 55%;
+    left: 53%;
+    animation-delay: 1.2s;
+}
+
+.particle:nth-child(9) {
+    top: 85%;
+    left: 90%;
+    animation-delay: 2.2s;
+}
+
+/* FLOATING MOVEMENT */
+
+@keyframes particle-float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-22px) rotate(35deg);
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .particle {
+        animation: none;
+    }
+}/* POSTER CARD INTERACTION */
+
+.card-art::before {
+    content: "✳";
+    position: absolute;
+    top: -35px;
+    right: -15px;
+    z-index: 2;
+    color: transparent;
+    -webkit-text-stroke: 2px white;
+    font-size: 150px;
+    opacity: 0;
+    transform: rotate(-30deg) scale(0.6);
+    transition: 0.4s ease;
+    pointer-events: none;
+}
+
+.game-card:hover .card-art::before {
+    opacity: 1;
+    transform: rotate(15deg) scale(1);
+}
+
+.game-card:hover {
+    border-color: var(--blue);
+}
+
+.card-number {
+    z-index: 3;
+}/* SECTION TRANSITION */
+
+.transition-strip {
+    min-height: 110px;
+    padding: 25px 8%;
+    background: var(--black);
+    color: var(--white);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 2px solid var(--blue);
+    border-bottom: 2px solid var(--blue);
+}
+
+.transition-strip span {
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.transition-strip span:first-child {
+    color: var(--blue);
+    font-size: 35px;
+}
+
+.transition-strip span:nth-child(3) {
+    color: var(--blue);
+    font-size: 35px;
+    animation: transition-spin 8s linear infinite;
+}
+
+.transition-strip span:last-child {
+    border: 1px solid var(--white);
+    padding: 14px 18px;
+    transition: 0.3s ease;
+}
+
+.transition-strip span:last-child:hover {
+    background: var(--blue);
+    border-color: var(--blue);
+}
+
+@keyframes transition-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 600px) {
+    .transition-strip {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .transition-strip span {
+        font-size: 9px;
+    }
+}/* 3D POSTER TILT */
+
+.game-card {
+    transform-style: preserve-3d;
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+    will-change: transform;
+}
+
+.game-card:hover {
+    transform:
+        perspective(1000px)
+        rotateX(var(--tilt-x, 0deg))
+        rotateY(var(--tilt-y, 0deg))
+        translateY(-5px);
+
+    box-shadow: 10px 10px 0 var(--blue);
+}
+
+@media (hover: none) {
+    .game-card {
+        transform: none !important;
+    }
+}/* TYPOGRAPHY HOVER */
+
+.site-header nav a {
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.site-header nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+    width: 0;
+    height: 2px;
+    background: var(--blue);
+    transition: width 0.3s ease;
+}
+
+.site-header nav a:hover {
+    color: var(--blue);
+    letter-spacing: 2px;
+}
+
+.site-header nav a:hover::after {
+    width: 100%;
+}/* BACK TO TOP BUTTON */
+
+.back-to-top {
+    position: fixed;
+    right: 30px;
+    bottom: 30px;
+    width: 55px;
+    height: 55px;
+
+    background: var(--blue);
+    color: var(--white);
+    border: 2px solid var(--black);
+
+    font-size: 28px;
+    font-weight: 900;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    z-index: 999;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+
+    transition: 0.3s ease;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    background: var(--black);
+    color: var(--white);
+    transform: translateY(-5px);
+}/* =================================
+   CINEMATIC INTRO
+================================= */
+
+.cinematic-intro {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    background: var(--black);
+    color: var(--white);
+    z-index: 10000;
+    overflow: hidden;
+
+    animation: intro-exit 0.9s ease-in 4.5s forwards;
+}
+
+/* LOGO */
+
+.intro-logo-wrap {
+    position: absolute;
+    top: 50%;
+    left: 9%;
+    transform: translateY(-50%);
+    z-index: 2;
+
+    animation: logo-reveal 1s ease 0.3s both;
+}
+
+.intro-logo-wrap img {
+    width: min(440px, 65vw);
+    max-height: 160px;
+    object-fit: contain;
+    display: block;
+}
+
+.intro-logo-wrap p {
+    margin-top: 22px;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    color: var(--blue);
+}
+
+/* MONSTER */
+
+.intro-monster-wrap {
+    position: absolute;
+    right: 4%;
+    bottom: 5%;
+    width: 58%;
+    height: 85%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    animation: monster-reveal 1.1s cubic-bezier(.16,1,.3,1) 1.4s both;
+}
+
+.intro-monster-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* BOTTOM CAPTIONS */
+
+.intro-caption {
+    position: absolute;
+    bottom: 30px;
+    left: 9%;
+    right: 9%;
+    display: flex;
+    justify-content: space-between;
+
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 3px;
+
+    animation: caption-reveal 0.7s ease 2.2s both;
+}
+
+/* ANIMATIONS */
+
+@keyframes logo-reveal {
+    from {
+        opacity: 0;
+        transform: translate(-40px, -50%);
+        filter: blur(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(0, -50%);
+        filter: blur(0);
+    }
+}
+
+@keyframes monster-reveal {
+    from {
+        opacity: 0;
+        transform: translateX(120px) scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+@keyframes caption-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes intro-exit {
+    to {
+        transform: translateY(-100%);
+        visibility: hidden;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+    .intro-logo-wrap {
+        left: 7%;
+        top: 25%;
+    }
+
+    .intro-logo-wrap img {
+        width: 75vw;
+    }
+
+    .intro-monster-wrap {
+        width: 90%;
+        height: 60%;
+        right: 5%;
+        bottom: 12%;
+    }
+
+    .intro-caption {
+        left: 7%;
+        right: 7%;
+        font-size: 8px;
+        letter-spacing: 1px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .cinematic-intro {
+        animation-duration: 0.01ms;
+        animation-delay: 0ms;
+    }
+}/* SIMPLE LOGO INTRO */
+
+/* SIMPLE LOGO INTRO */
+
+.cinematic-intro {
+    background: rgba(0, 0, 0, 0.45);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    animation: intro-exit 0.7s ease-in 1.7s forwards;
+}
+
+.intro-logo-wrap {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: none;
+    animation: simple-logo-reveal 0.7s ease 0.1s both;
+}
+
+.intro-logo-wrap img {
+    width: 120px;
+    max-width: 35vw;
+    height: auto;
+    object-fit: contain;
+}
+
+@keyframes simple-logo-reveal {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+        filter: blur(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+}
+
+.intro-logo-wrap {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: none;
+    animation: simple-logo-reveal 1s ease 0.2s both;
+}
+
+.intro-logo-wrap img {
+    width: min(420px, 70vw);
+    max-height: none;
+    height: auto;
+    object-fit: contain;
+}
+
+@keyframes simple-logo-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(0.9);
+        filter: blur(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}/* INTRO LOGO FINAL SIZE */
+
+#cinematicIntro .intro-logo-wrap img {
+    width: 600px !important;
+    max-width: 82vw !important;
+    height: auto !important;
+}/* INTRO STAR EFFECTS */
+
+.intro-stars {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.intro-stars span {
+    position: absolute;
+    color: white;
+    font-size: 28px;
+    text-shadow: 0 0 12px var(--blue), 0 0 25px var(--blue);
+    animation: star-twinkle 2.5s ease-in-out infinite;
+}
+
+/* STAR POSITIONS */
+
+.intro-stars span:nth-child(1) {
+    top: 20%;
+    left: 20%;
+    font-size: 34px;
+}
+
+.intro-stars span:nth-child(2) {
+    top: 25%;
+    right: 22%;
+    animation-delay: 0.5s;
+}
+
+.intro-stars span:nth-child(3) {
+    top: 65%;
+    left: 16%;
+    animation-delay: 1s;
+}
+
+.intro-stars span:nth-child(4) {
+    bottom: 18%;
+    right: 20%;
+    font-size: 38px;
+    animation-delay: 0.8s;
+}
+
+.intro-stars span:nth-child(5) {
+    top: 48%;
+    left: 9%;
+    color: var(--blue);
+    animation-delay: 1.2s;
+}
+
+.intro-stars span:nth-child(6) {
+    top: 15%;
+    left: 50%;
+    animation-delay: 0.3s;
+}
+
+.intro-stars span:nth-child(7) {
+    bottom: 25%;
+    right: 35%;
+    animation-delay: 1.5s;
+}
+
+.intro-stars span:nth-child(8) {
+    top: 70%;
+    right: 12%;
+    color: var(--blue);
+    animation-delay: 0.7s;
+}
+
+.intro-stars span:nth-child(9) {
+    top: 38%;
+    right: 12%;
+    animation-delay: 1.8s;
+}
+
+.intro-stars span:nth-child(10) {
+    bottom: 15%;
+    left: 40%;
+    animation-delay: 1.1s;
+}
+
+/* TWINKLE ANIMATION */
+
+@keyframes star-twinkle {
+    0%, 100% {
+        opacity: 0.25;
+        transform: scale(0.7) rotate(0deg);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.25) rotate(45deg);
+    }
+}
